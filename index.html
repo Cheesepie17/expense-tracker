@@ -101,15 +101,32 @@
   <!-- Responsive Multi-Device App (iPhone / iPad / Desktop) -->
   <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
 
-    <!-- Month / Year Filter Bar -->
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <label for="month-filter" class="text-xs font-medium text-[#8C807C]">ช่วงเวลา:</label>
-        <select id="month-filter" class="px-3 py-1.5 rounded-xl border border-[#E5DBD0] bg-[#FFFDF9] text-xs font-medium text-[#3E3635] focus:outline-none focus:ring-2 focus:ring-[#84A58D]">
-          <option value="all">ทุกเดือน / ทั้งหมด</option>
-        </select>
+    <!-- Account Switcher + Month / Year Filter Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div class="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#EFE8DE] border border-[#E5DBD0] w-full sm:w-auto">
+        <button type="button" data-acc="me" class="acc-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FFFDF9] text-[#3E3635] shadow-sm transition flex items-center justify-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#7A9A82]"></span>
+          <span>บัญชีเรา</span>
+        </button>
+        <button type="button" data-acc="partner" class="acc-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-xl text-xs font-medium text-[#7A6F6B] hover:text-[#3E3635] transition flex items-center justify-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#D98C96]"></span>
+          <span>บัญชีแฟน</span>
+        </button>
+        <button type="button" data-acc="all" class="acc-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-xl text-xs font-medium text-[#7A6F6B] hover:text-[#3E3635] transition flex items-center justify-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#8C807C]"></span>
+          <span>ดูรวมกัน</span>
+        </button>
       </div>
-      <button type="button" id="reset-demo-btn" class="text-xs text-[#9E928E] hover:text-[#C87D87] transition">รีเซ็ตข้อมูลตัวอย่าง</button>
+
+      <div class="flex items-center justify-between sm:justify-end gap-2">
+        <div class="flex items-center gap-2">
+          <label for="month-filter" class="text-xs font-medium text-[#8C807C]">ช่วงเวลา:</label>
+          <select id="month-filter" class="px-3 py-1.5 rounded-xl border border-[#E5DBD0] bg-[#FFFDF9] text-xs font-medium text-[#3E3635] focus:outline-none focus:ring-2 focus:ring-[#84A58D]">
+            <option value="all">ทุกเดือน / ทั้งหมด</option>
+          </select>
+        </div>
+        <button type="button" id="reset-demo-btn" class="text-xs text-[#9E928E] hover:text-[#C87D87] transition whitespace-nowrap">รีเซ็ตตัวอย่าง</button>
+      </div>
     </div>
 
     <div id="main-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
@@ -147,7 +164,7 @@
 
     <!-- Quick Entry + Backdated Date Picker Card -->
     <form id="t-form" class="soft-card rounded-2xl p-4 space-y-3">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-semibold text-[#4E4442]">บันทึกรายการ (รองรับย้อนหลัง)</span>
         <div class="flex gap-1 bg-[#F3ECE2] p-0.5 rounded-lg text-xs">
           <button type="button" id="t-btn-exp" class="px-2.5 py-1 rounded-md font-semibold bg-[#D98C96] text-[#FFFDF9] transition">รายจ่าย</button>
@@ -159,6 +176,15 @@
       <div class="flex gap-2">
         <input id="t-title" type="text" required placeholder="รายการ เช่น ค่าอาหาร, เงินเดือน..." class="soft-input flex-1 min-w-0 px-3 py-2 rounded-xl text-sm" />
         <input id="t-amount" type="number" min="1" step="0.01" required placeholder="฿ 0" class="soft-input w-24 sm:w-28 shrink-0 px-3 py-2 rounded-xl text-sm font-semibold" />
+      </div>
+
+      <!-- Owner Account Selector -->
+      <div class="flex items-center justify-between gap-2 bg-[#FAF6F0] border border-[#E5DBD0] rounded-xl px-3 py-1.5">
+        <span class="text-xs font-medium text-[#8C807C]">ลงบัญชี:</span>
+        <div class="flex gap-1 bg-[#F3ECE2] p-0.5 rounded-lg text-[11px]">
+          <button type="button" id="form-owner-me" class="px-2.5 py-1 rounded-md font-semibold bg-[#7A9A82] text-[#FFFDF9] transition">บัญชีเรา</button>
+          <button type="button" id="form-owner-partner" class="px-2.5 py-1 rounded-md font-semibold text-[#7A6F6B] transition">บัญชีแฟน</button>
+        </div>
       </div>
 
       <!-- Date (Day / Month / Year) + Quick Backdate Buttons -->
@@ -290,6 +316,13 @@
           <label class="block text-[11px] font-medium text-[#6D625E] mb-1" for="sb-key-input">Supabase Anon Public Key</label>
           <input id="sb-key-input" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="soft-input w-full px-3 py-2 rounded-xl text-xs" />
         </div>
+        <div>
+          <label class="block text-[11px] font-medium text-[#6D625E] mb-1" for="sb-device-owner">บัญชีประจำเครื่องนี้ (ค่าเริ่มต้นเวลาเปิดเว็บ)</label>
+          <select id="sb-device-owner" class="soft-input w-full px-3 py-2 rounded-xl text-xs font-medium">
+            <option value="me">บัญชีเรา (เครื่องของคุณ)</option>
+            <option value="partner">บัญชีแฟน (เครื่องของแฟน)</option>
+          </select>
+        </div>
       </div>
       <div class="flex items-center justify-between gap-2 pt-1">
         <button type="button" id="sb-clear-btn" class="px-3 py-2 rounded-xl text-xs text-[#BD6F79] hover:bg-[#FDF1F2] transition">ยกเลิกการเชื่อมต่อ</button>
@@ -332,9 +365,18 @@
           </select>
         </div>
       </div>
-      <div>
-        <label class="block text-[11px] text-[#8C807C] mb-1" for="edit-date">วัน/เดือน/ปี</label>
-        <input id="edit-date" type="date" required class="soft-input w-full px-3 py-2 rounded-xl text-sm" />
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[11px] text-[#8C807C] mb-1" for="edit-date">วัน/เดือน/ปี</label>
+          <input id="edit-date" type="date" required class="soft-input w-full px-3 py-2 rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-[#8C807C] mb-1" for="edit-owner">บัญชี</label>
+          <select id="edit-owner" class="soft-input w-full px-3 py-2 rounded-xl text-sm">
+            <option value="me">บัญชีเรา</option>
+            <option value="partner">บัญชีแฟน</option>
+          </select>
+        </div>
       </div>
       <div class="flex justify-end gap-2 pt-1">
         <button type="button" id="edit-cancel-btn" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#EFE8DE] text-[#4E4442]">ยกเลิก</button>
@@ -360,6 +402,8 @@
 
   <script>
     const STORAGE_KEY = 'trackedify_minimal_thai_v3';
+    const DEVICE_OWNER_KEY = 'trackedify_device_owner_v1';
+    const OWNER_LABELS = { me: 'บัญชีเรา', partner: 'บัญชีแฟน', all: 'ดูรวมกัน' };
     const SB_CFG_KEY = 'trackedify_supabase_cfg_v1';
     // ใส่ค่าถาวรตรงนี้ได้ถ้าต้องการให้ทุกเครื่องเชื่อมต่ออัตโนมัติโดยไม่ต้องกรอกซ้ำ
     const DEFAULT_SUPABASE_URL = 'https://gabfgmjridcwcaskudha.supabase.co';
@@ -369,15 +413,15 @@
     const TODAY_MONTH = Number(TODAY_ISO.slice(5, 7)) - 1;
 
     const DEFAULT_TRANSACTIONS = [
-      { id: 1, date: TODAY_ISO, title: 'กาแฟ + ขนมเช้า', category: 'อาหาร', type: 'expense', amount: 145 },
-      { id: 2, date: TODAY_ISO, title: 'ค่าเดินทางวันนี้', category: 'เดินทาง', type: 'expense', amount: 88 },
-      { id: 3, date: `${TODAY_YEAR}-12-01`, title: 'เงินเดือนประจำเดือน', category: 'เงินเดือน', type: 'income', amount: 35000 },
-      { id: 4, date: `${TODAY_YEAR}-12-02`, title: 'ค่าเช่าห้องและส่วนกลาง', category: 'ที่พัก/บิล', type: 'expense', amount: 7500 },
-      { id: 5, date: `${TODAY_YEAR}-12-05`, title: 'งานฟรีแลนซ์ออกแบบเว็บ', category: 'รายได้เสริม', type: 'income', amount: 4500 },
-      { id: 6, date: `${TODAY_YEAR}-11-28`, title: 'ค่าเดินทาง BTS (ย้อนหลัง)', category: 'เดินทาง', type: 'expense', amount: 480 },
-      { id: 7, date: `${TODAY_YEAR}-11-25`, title: 'ค่าอินเทอร์เน็ตรายเดือน', category: 'ที่พัก/บิล', type: 'expense', amount: 599 },
-      { id: 8, date: `${TODAY_YEAR}-10-15`, title: 'เงินเดือนตุลาคม', category: 'เงินเดือน', type: 'income', amount: 35000 },
-      { id: 9, date: `${TODAY_YEAR}-10-18`, title: 'ช้อปปิ้งของใช้เข้าบ้าน', category: 'ช้อปปิ้ง', type: 'expense', amount: 1850 }
+      { id: 1, owner: 'me', date: TODAY_ISO, title: 'กาแฟ + ขนมเช้า', category: 'อาหาร', type: 'expense', amount: 145 },
+      { id: 2, owner: 'partner', date: TODAY_ISO, title: 'ชานมไข่มุก', category: 'อาหาร', type: 'expense', amount: 95 },
+      { id: 3, owner: 'me', date: `${TODAY_YEAR}-12-01`, title: 'เงินเดือนประจำเดือน', category: 'เงินเดือน', type: 'income', amount: 35000 },
+      { id: 4, owner: 'partner', date: `${TODAY_YEAR}-12-01`, title: 'เงินเดือนแฟน', category: 'เงินเดือน', type: 'income', amount: 28000 },
+      { id: 5, owner: 'me', date: `${TODAY_YEAR}-12-02`, title: 'ค่าเช่าห้องและส่วนกลาง', category: 'ที่พัก/บิล', type: 'expense', amount: 7500 },
+      { id: 6, owner: 'partner', date: `${TODAY_YEAR}-12-04`, title: 'ซื้อของเข้าตู้เย็น', category: 'ช้อปปิ้ง', type: 'expense', amount: 1240 },
+      { id: 7, owner: 'me', date: `${TODAY_YEAR}-12-05`, title: 'งานฟรีแลนซ์ออกแบบเว็บ', category: 'รายได้เสริม', type: 'income', amount: 4500 },
+      { id: 8, owner: 'partner', date: `${TODAY_YEAR}-11-28`, title: 'ค่าน้ำมันรถ', category: 'เดินทาง', type: 'expense', amount: 800 },
+      { id: 9, owner: 'me', date: `${TODAY_YEAR}-11-25`, title: 'ค่าอินเทอร์เน็ตรายเดือน', category: 'ที่พัก/บิล', type: 'expense', amount: 599 }
     ];
 
     const THAI_MONTHS = [
@@ -390,8 +434,18 @@
       'ช้อปปิ้ง': '🛍️', 'เงินเดือน': '💼', 'รายได้เสริม': '✨', 'อื่นๆ': '📌'
     };
 
+    function loadDeviceOwner() {
+      try {
+        const v = localStorage.getItem(DEVICE_OWNER_KEY);
+        if (v === 'me' || v === 'partner') return v;
+      } catch (e) {}
+      return 'me';
+    }
+
     let state = {
       transactions: loadTransactions(),
+      activeAccount: loadDeviceOwner(),
+      formOwner: loadDeviceOwner(),
       tType: 'expense',
       tCategory: 'อาหาร',
       monthFilter: 'all',
@@ -473,8 +527,13 @@
       ySel.value = String(state.calYear);
     }
 
+    function getAccountTransactions() {
+      if (state.activeAccount === 'all') return state.transactions;
+      return state.transactions.filter(t => (t.owner || 'me') === state.activeAccount);
+    }
+
     function getVisibleTransactions() {
-      return state.transactions
+      return getAccountTransactions()
         .filter(t => state.monthFilter === 'all' || t.date.startsWith(state.monthFilter))
         .filter(t => !state.search || t.title.toLowerCase().includes(state.search) || t.category.toLowerCase().includes(state.search))
         .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
@@ -487,7 +546,7 @@
     }
 
     function renderTodaySummary() {
-      const todayItems = state.transactions.filter(t => t.date === TODAY_ISO);
+      const todayItems = getAccountTransactions().filter(t => t.date === TODAY_ISO);
       const { income, expense } = getTotals(todayItems);
       document.getElementById('today-date-label').textContent = `วันนี้ (${formatThaiDate(TODAY_ISO)})`;
       document.getElementById('today-expense').textContent = formatTHB(expense);
@@ -504,7 +563,7 @@
       // Daily totals map
       const dailyMap = {};
       const ymPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
-      state.transactions.filter(t => t.date.startsWith(ymPrefix)).forEach(t => {
+      getAccountTransactions().filter(t => t.date.startsWith(ymPrefix)).forEach(t => {
         if (!dailyMap[t.date]) dailyMap[t.date] = { inc: 0, exp: 0, items: [] };
         if (t.type === 'income') dailyMap[t.date].inc += t.amount;
         else dailyMap[t.date].exp += t.amount;
@@ -569,7 +628,7 @@
       // Yearly 12-Month Summary Table
       const yearRows = THAI_MONTHS.map((mName, idx) => {
         const ym = `${year}-${String(idx + 1).padStart(2, '0')}`;
-        const items = state.transactions.filter(t => t.date.startsWith(ym));
+        const items = getAccountTransactions().filter(t => t.date.startsWith(ym));
         const { income, expense, balance } = getTotals(items);
         const hasData = items.length > 0;
         return `
@@ -592,8 +651,9 @@
       const visible = getVisibleTransactions();
       const { income, expense, balance } = getTotals(visible);
 
+      const accName = OWNER_LABELS[state.activeAccount] || 'ทั้งหมด';
       document.getElementById('hero-period-label').textContent =
-        state.monthFilter === 'all' ? 'ยอดเงินคงเหลือ (ทั้งหมด)' : `ยอดเงินคงเหลือ (${formatMonthLabel(state.monthFilter)})`;
+        state.monthFilter === 'all' ? `${accName} · คงเหลือทั้งหมด` : `${accName} · ${formatMonthLabel(state.monthFilter)}`;
       document.getElementById('hero-count').textContent = `${visible.length} รายการ`;
       document.getElementById('t-balance').textContent = formatTHB(balance);
       document.getElementById('t-income').textContent = formatTHB(income);
@@ -647,7 +707,10 @@
                 </div>
                 <div>
                   <div class="text-sm font-semibold text-[#3E3635]">${escapeHtml(t.title)}</div>
-                  <div class="text-[11px] text-[#8C807C]">${escapeHtml(t.category)}</div>
+                  <div class="text-[11px] text-[#8C807C] flex items-center gap-1.5 flex-wrap">
+                    <span>${escapeHtml(t.category)}</span>
+                    ${state.activeAccount === 'all' ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-medium ${(t.owner || 'me') === 'partner' ? 'bg-[#FDF1F2] text-[#A25862]' : 'bg-[#E8F2EA] text-[#4A6B52]'}">${OWNER_LABELS[t.owner || 'me']}</span>` : ''}
+                  </div>
                 </div>
               </div>
               <div class="flex items-center gap-2.5">
@@ -789,7 +852,7 @@
                     <div style="font-size:11px; color:#444444; margin-top:2px;">เอกสารสรุปรายรับ-รายจ่าย และยอดคงเหลือสะสมรายวัน</div>
                   </div>
                   <div style="text-align:right; font-size:11px; color:#333333;">
-                    <div>รอบระยะเวลา: <strong style="color:#000000;">${periodText}</strong></div>
+                    <div>บัญชี: <strong style="color:#000000;">${OWNER_LABELS[state.activeAccount]}</strong> · รอบ: <strong style="color:#000000;">${periodText}</strong></div>
                     <div>วันที่ออกเอกสาร: <strong style="color:#000000;">${issueDate}</strong></div>
                   </div>
                 </div>
@@ -959,6 +1022,7 @@
 
       const newTx = {
         id: Date.now(),
+        owner: state.formOwner,
         date,
         title,
         category: state.tCategory,
@@ -1009,7 +1073,8 @@
 
       const idx = state.transactions.findIndex(t => t.id === id);
       if (idx === -1) return;
-      const updated = { id, date, title, category, type: editTxType, amount };
+      const owner = document.getElementById('edit-owner').value;
+      const updated = { id, owner, date, title, category, type: editTxType, amount };
       state.transactions[idx] = updated;
       pushUpdateToSupabase(updated);
       saveTransactions();
@@ -1045,6 +1110,7 @@
         document.getElementById('edit-amount').value = tx.amount;
         document.getElementById('edit-category').value = tx.category;
         document.getElementById('edit-date').value = tx.date;
+        document.getElementById('edit-owner').value = tx.owner || 'me';
         setEditType(tx.type);
         document.getElementById('edit-modal').classList.remove('hidden');
         return;
@@ -1189,7 +1255,8 @@
             title: String(r.title),
             category: String(r.category),
             type: r.type === 'income' ? 'income' : 'expense',
-            amount: Number(r.amount)
+            amount: Number(r.amount),
+            owner: r.owner === 'partner' ? 'partner' : 'me'
           }));
           saveTransactions();
           renderAll();
@@ -1236,7 +1303,8 @@
             title: tx.title,
             category: tx.category,
             type: tx.type,
-            amount: tx.amount
+            amount: tx.amount,
+            owner: tx.owner || 'me'
           })
         });
       } catch (e) {}
@@ -1267,6 +1335,59 @@
       showToast('ยกเลิกการเชื่อมต่อคลาวด์แล้ว');
     });
 
+    function updateAccountUI() {
+      document.querySelectorAll('.acc-tab').forEach(btn => {
+        const active = btn.dataset.acc === state.activeAccount;
+        btn.className = active
+          ? 'acc-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FFFDF9] text-[#3E3635] shadow-sm transition flex items-center justify-center gap-1.5'
+          : 'acc-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-xl text-xs font-medium text-[#7A6F6B] hover:text-[#3E3635] transition flex items-center justify-center gap-1.5';
+      });
+      const meBtn = document.getElementById('form-owner-me');
+      const ptBtn = document.getElementById('form-owner-partner');
+      if (state.formOwner === 'me') {
+        meBtn.className = 'px-2.5 py-1 rounded-md font-semibold bg-[#7A9A82] text-[#FFFDF9] transition';
+        ptBtn.className = 'px-2.5 py-1 rounded-md font-semibold text-[#7A6F6B] transition';
+      } else {
+        ptBtn.className = 'px-2.5 py-1 rounded-md font-semibold bg-[#D98C96] text-[#FFFDF9] transition';
+        meBtn.className = 'px-2.5 py-1 rounded-md font-semibold text-[#7A6F6B] transition';
+      }
+    }
+
+    document.querySelectorAll('.acc-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeAccount = btn.dataset.acc;
+        if (state.activeAccount === 'me' || state.activeAccount === 'partner') {
+          state.formOwner = state.activeAccount;
+        }
+        updateAccountUI();
+        renderAll();
+      });
+    });
+
+    document.getElementById('form-owner-me').addEventListener('click', () => {
+      state.formOwner = 'me';
+      updateAccountUI();
+    });
+    document.getElementById('form-owner-partner').addEventListener('click', () => {
+      state.formOwner = 'partner';
+      updateAccountUI();
+    });
+
+    document.getElementById('cloud-sync-btn').addEventListener('click', () => {
+      const sel = document.getElementById('sb-device-owner');
+      if (sel) sel.value = loadDeviceOwner();
+    });
+    document.getElementById('sb-save-btn').addEventListener('click', () => {
+      const sel = document.getElementById('sb-device-owner');
+      if (sel) {
+        try { localStorage.setItem(DEVICE_OWNER_KEY, sel.value); } catch (e) {}
+        state.activeAccount = sel.value;
+        state.formOwner = sel.value;
+        updateAccountUI();
+        renderAll();
+      }
+    });
+
     // Dynamic PWA Manifest for Add to Home Screen
     (function setupManifest() {
       try {
@@ -1290,6 +1411,7 @@
 
     // Init
     document.getElementById('t-date').value = TODAY_ISO;
+    updateAccountUI();
     renderAll();
     syncFromSupabase();
   </script>
